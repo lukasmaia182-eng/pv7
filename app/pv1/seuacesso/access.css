@@ -51,6 +51,7 @@
 .more-button { display:block; margin:22px auto 0; background:transparent; border:1px solid #d8c5b7; border-radius:6px; padding:12px 22px; color:#6f4c39; font-size:11px!important; font-weight:700!important; cursor:pointer; }
 .empty { color:#816e61; font-size:13px; padding:20px 0; }
 .note { font-size:11px; color:#827064; line-height:1.7; margin-top:16px; }
+.section-illustration { display:block; width:100%; height:clamp(180px, 23vw, 300px); object-fit:cover; border-radius:10px; margin-bottom:16px; }
 .guide-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
 .guide { background:#fffdf9; border:1px solid var(--line); border-radius:9px; padding:23px; }
 .guide summary { cursor:pointer; font-size:16px; font-weight:700; }

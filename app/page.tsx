@@ -1,31 +1,18 @@
-import { AnnouncementBar } from '@/components/sales/AnnouncementBar'
-import { HeroSection } from '@/components/sales/HeroSection'
-import { PainSection } from '@/components/sales/PainSection'
-import { ScienceSection } from '@/components/sales/ScienceSection'
-import { AuthoritySection } from '@/components/sales/AuthoritySection'
-import { ScheduleSection } from '@/components/sales/ScheduleSection'
-import { TestimonialsSection } from '@/components/sales/TestimonialsSection'
-import { OfferSection } from '@/components/sales/OfferSection'
-import { GuaranteeSection } from '@/components/sales/GuaranteeSection'
-import { FAQSection } from '@/components/sales/FAQSection'
-import { FinalCTA } from '@/components/sales/FinalCTA'
-import { Footer } from '@/components/sales/Footer'
+import type { Metadata } from 'next'
+import { AccessPortal } from '@/components/cardapio/AccessPortal'
+
+export const metadata: Metadata = {
+  title: 'Seu acesso | Cardápio Visual Barras Premium',
+  description: 'Seu espaço de consulta para criar barras de chocolate premium.',
+  keywords: [],
+  robots: { index: false, follow: false },
+  alternates: { canonical: null },
+  openGraph: {
+    title: 'Seu acesso | Cardápio Visual Barras Premium',
+    description: 'Um mundo de possibilidades em chocolate.',
+  },
+}
 
 export default function Home() {
-  return (
-    <main>
-      <AnnouncementBar />
-      <HeroSection />
-      <PainSection />
-      <ScienceSection />
-      <ScheduleSection />
-      <AuthoritySection />
-      <TestimonialsSection />
-      <OfferSection />
-      <GuaranteeSection />
-      <FAQSection />
-      <FinalCTA />
-      <Footer />
-    </main>
-  )
+  return <AccessPortal />
 }
