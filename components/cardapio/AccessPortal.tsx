@@ -1,32 +1,12 @@
 'use client'
 
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowDown, ArrowRight, BookOpen, Check, ClipboardList, Download, Layers3, Sparkles, Thermometer, X } from 'lucide-react'
+import { useMemo, useState } from 'react'
+import { ArrowDown, ArrowRight, BookOpen, Check, ClipboardList, Download, Layers3, Sparkles, Thermometer } from 'lucide-react'
 import { bases, bonuses, cards } from './catalog'
+import { RecipeDialog } from './RecipeDialog'
 import '@/app/pv1/seuacesso/access.css'
 
 type Recipe = (typeof cards)[number]
-
-function RecipeDialog({ recipe, onClose }: { recipe: Recipe; onClose: () => void }) {
-  const dialogRef = useRef<HTMLDialogElement>(null)
-  useEffect(() => {
-    const dialog = dialogRef.current
-    if (dialog && !dialog.open) dialog.showModal()
-  }, [])
-
-  return <dialog className="modal" ref={dialogRef} onClose={onClose} aria-labelledby="recipe-title">
-    <button className="modal-close" aria-label="Fechar ficha" onClick={() => dialogRef.current?.close()}><X size={20}/></button>
-    <span className="eyebrow">FICHA {String(recipe.id).padStart(3, '0')} · BARRA MENDIANT</span>
-    <h2 id="recipe-title">{recipe.title}</h2>
-    <p>Uma barra com acabamento simples e ingredientes em destaque. Rendimento aproximado: 1 barra; ajuste à capacidade da sua forma.</p>
-    <h3>Ingredientes</h3>
-    <ul><li>100 g de {recipe.base.chocolate}</li><li>{recipe.topping.amount}</li></ul>
-    <h3>Passo a passo</h3>
-    <ol><li>Higienize e seque a forma. Pique o chocolate e faça a temperagem conforme as instruções do fabricante. Temperatura de trabalho de referência: {recipe.base.temp}.</li><li>Despeje o chocolate temperado na forma, bata suavemente para eliminar bolhas e distribua o acabamento sobre a superfície ainda fluida.</li><li>Deixe cristalizar em local fresco e seco. Desenforme quando a barra estiver firme e soltar da forma. Embale somente depois de estabilizada.</li></ol>
-    <p><strong>Atenção:</strong> as temperaturas são referências; siga a embalagem do chocolate. Identifique alergênicos e defina a validade após testes do seu processo.</p>
-    <button className="more-button" onClick={() => window.print()}><Download size={14} style={{display:'inline',verticalAlign:'middle',marginRight:6}}/> Imprimir ou salvar como PDF</button>
-  </dialog>
-}
 
 export function AccessPortal() {
   const [search, setSearch] = useState('')
@@ -60,7 +40,7 @@ export function AccessPortal() {
       <section className="content-section" id="fichas"><div className="section-heading"><div><span className="eyebrow">SEU CARDÁPIO VISUAL</span><h2 className="section-title">Inspiração em cada barra</h2><p className="section-sub">100 combinações de chocolates e acabamentos para explorar.</p></div><a className="text-link" href="#guias">Ver orientações <ArrowDown size={12} style={{display:'inline'}}/></a></div>
         <div className="filters"><label className="sr-only" htmlFor="card-search">Buscar combinação</label><input className="search" id="card-search" type="search" placeholder="Busque um sabor ou ingrediente..." value={search} onChange={e => { setSearch(e.target.value); setVisible(8) }}/><label className="sr-only" htmlFor="base-filter">Filtrar por chocolate</label><select className="filter" id="base-filter" value={baseFilter} onChange={e => { setBaseFilter(e.target.value); setVisible(8) }}><option value="Todas">Todos os chocolates</option>{bases.map(base => <option key={base.name}>{base.name}</option>)}</select></div>
         <p className="note" aria-live="polite" style={{margin:'0 0 14px'}}>{filtered.length} {filtered.length === 1 ? 'combinação encontrada' : 'combinações encontradas'}</p>
-        <div className="card-grid">{filtered.slice(0, visible).map(card => <article className="recipe-card" key={card.id}><span className="recipe-no">FICHA {String(card.id).padStart(3, '0')} · MENDIANT</span><h3>{card.title}</h3><p>Chocolate nobre, acabamento especial e um toque de criatividade.</p><button onClick={() => setSelected(card)}>Abrir ficha <ArrowRight size={13} style={{display:'inline',verticalAlign:'middle'}}/></button></article>)}</div>
+        <div className="card-grid">{filtered.slice(0, visible).map(card => <article className="recipe-card" key={card.id}><img className="recipe-card-image" src={card.image} alt="" loading="lazy"/><span className="recipe-no">FICHA {String(card.id).padStart(3, '0')} · MENDIANT</span><h3>{card.title}</h3><p>Chocolate nobre, acabamento especial e um toque de criatividade.</p><button onClick={() => setSelected(card)}>Abrir ficha <ArrowRight size={13} style={{display:'inline',verticalAlign:'middle'}}/></button></article>)}</div>
         {filtered.length === 0 && <p className="empty">Nenhuma combinação encontrada. Experimente buscar outro ingrediente.</p>}
         {visible < filtered.length && <button className="more-button" onClick={() => setVisible(v => v + 12)}>Ver mais combinações</button>}
         <p className="note">Estas fichas são variações de uma mesma técnica de barra mendiant. Os resultados podem variar conforme o chocolate, a forma e o ambiente.</p>

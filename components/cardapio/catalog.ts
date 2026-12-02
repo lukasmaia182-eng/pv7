@@ -24,9 +24,12 @@ export const toppings = [
   { name: 'flor de sal', amount: '1 g de flor de sal, distribuída delicadamente' },
 ]
 
+const toppingPhotos = ['pistache', 'amendoas', 'caju', 'peca', 'avela', 'coco', 'framboesa', 'cranberry', 'nibs', 'sal']
+
 export const cards = bases.flatMap((base, baseIndex) => toppings.map((topping, toppingIndex) => ({
   id: baseIndex * toppings.length + toppingIndex + 1,
   title: `${base.name} com ${topping.name}`,
+  image: `/images/recipes/${baseIndex === 4 ? 'ruby-' : [2, 6, 9].includes(baseIndex) ? 'branco-' : ''}${toppingPhotos[toppingIndex]}.png`,
   base,
   topping,
 })))
